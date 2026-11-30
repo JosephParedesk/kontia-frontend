@@ -26,7 +26,7 @@ const formatoCOP = new Intl.NumberFormat('es-CO', {
 const formatoCompacto = new Intl.NumberFormat('es-CO', { notation: 'compact', maximumFractionDigits: 1 })
 const fmtCompactoCOP = (v: number) => `$${formatoCompacto.format(v)}`
 
-const fmtFecha = (d: Date) => d.toISOString().split('T')[0]
+const fmtFecha = (d: Date) => d.toLocaleDateString('en-CA') // fecha local: en UTC, después de las 7 p. m. en Colombia "hoy" ya sería mañana
 const DIAS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb']
 const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
 

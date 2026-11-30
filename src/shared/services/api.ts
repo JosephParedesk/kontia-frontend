@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { useAuthStore, refrescarSesion } from '../store/authStore'
+import { adaptadorDemo } from '../../demo/adaptador'
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
@@ -43,5 +44,11 @@ api.interceptors.response.use(
     return Promise.reject(error)
   }
 )
+
+// Con VITE_DEMO=1 (la versión publicada) ninguna petición sale del navegador.
+if (import.meta.env.VITE_DEMO) {
+  api.defaults.adapter = adaptadorDemo
+  axios.defaults.adapter = adaptadorDemo
+}
 
 export default api

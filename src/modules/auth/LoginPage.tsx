@@ -71,7 +71,7 @@ const onFinish = async (values: any) => {
                 <p style={{ color: colors.textMuted, marginTop: 6, fontSize: 14 }}>Ingresa a tu cuenta POS</p>
             </div>
 
-            <Form form={form} layout="vertical" onFinish={onFinish} initialValues={{ recordarme: false }}>
+            <Form form={form} layout="vertical" onFinish={onFinish} initialValues={import.meta.env.VITE_DEMO ? { email: 'demo@kontia.test', password: 'demo', recordarme: true } : { recordarme: false }}>
                 <Form.Item name="email" label="Correo electrónico" rules={[{ required: true, type: 'email', message: 'Ingresa un email válido' }]}>
                     <Input
                         prefix={<MailOutlined style={{ color: colors.primary }} />}

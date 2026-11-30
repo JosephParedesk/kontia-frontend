@@ -35,3 +35,11 @@ pnpm dev
 ```
 
 `VITE_API_URL` apunta al gateway del backend.
+
+## Demo sin backend
+
+Con `VITE_DEMO=1` ninguna petición sale del navegador: `src/demo/adaptador.ts` reemplaza el adaptador de axios con una tienda ficticia (25 productos, 10 clientes y seis meses de ventas y compras). Se entra con la cuenta demo que ya viene escrita en el login. Las ventas del punto de venta descuentan stock y lo registrado queda en `localStorage`; los módulos sin datos de ejemplo (nómina, facturación electrónica) muestran listas vacías. Es lo que se publica en Vercel (ver `vercel.json`).
+
+```bash
+VITE_DEMO=1 pnpm build
+```

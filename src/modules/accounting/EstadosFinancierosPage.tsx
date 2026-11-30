@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Tabs, DatePicker, Table, Tag, Spin, Empty, Button, message } from 'antd'
+import { Alert, Tabs, DatePicker, Table, Tag, Spin, Empty, Button, message } from 'antd'
 import TablaOrdenable from '../../shared/components/TablaOrdenable'
 import { FundOutlined, DownloadOutlined, WarningFilled } from '@ant-design/icons'
 import dayjs, { type Dayjs } from 'dayjs'
